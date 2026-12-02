@@ -1340,6 +1340,7 @@ namespace GpuMonitor
         void Run()
         {
             Backoff backoff = new Backoff();
+            string fallbackExe = null;
             string lastState = null;
             while (!Cancelled)
             {
@@ -1360,9 +1361,18 @@ namespace GpuMonitor
                     {
                         int code;
                         bool timedOut;
-                        string text = NvidiaSource.RunOnce(exe, ComputeApps.Query, TimeoutMs, cts.Token,
+                        bool includesName = !string.Equals(exe, fallbackExe, StringComparison.OrdinalIgnoreCase);
+                        string text = NvidiaSource.RunOnce(exe, includesName ? ComputeApps.Query : ComputeApps.FallbackQuery, TimeoutMs, cts.Token,
                             delegate { Interlocked.Increment(ref launches); }, out code, out timedOut);
                         if (Cancelled) break;
+                        if (active && includesName && !timedOut && code != 0 && ComputeApps.RejectsProcessName(text))
+                        {
+                            fallbackExe = exe;
+                            includesName = false;
+                            text = NvidiaSource.RunOnce(exe, ComputeApps.FallbackQuery, TimeoutMs, cts.Token,
+                                delegate { Interlocked.Increment(ref launches); }, out code, out timedOut);
+                            if (Cancelled) break;
+                        }
                         string error = null;
                         List<GpuProcess> all = null;
                         if (timedOut)
@@ -1372,7 +1382,7 @@ namespace GpuMonitor
                         }
                         else
                         {
-                            all = ComputeApps.Parse(text, out error);
+                            all = ComputeApps.Parse(text, out error, includesName);
                             if (code != 0)
                             {
                                 string first = FirstLine(text);

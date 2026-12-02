@@ -35,12 +35,21 @@ namespace GpuMonitor
     static class ComputeApps
     {
         public const string Query = "--id=0 --query-compute-apps=pid,process_name,used_memory --format=csv,noheader,nounits";
+        public const string FallbackQuery = "--id=0 --query-compute-apps=pid,used_memory --format=csv,noheader,nounits";
+
+        public static bool RejectsProcessName(string text)
+        {
+            return text != null && text.IndexOf("process_name", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                (text.IndexOf("not recognized", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                 text.IndexOf("not a valid field", StringComparison.OrdinalIgnoreCase) >= 0);
+        }
+
         public const int TopCount = 3, MaxNameChars = 30;
 
         // Rows are "pid, process_name, used_memory". The name is a full path and may itself contain commas,
         // so the PID is the first field, the memory the last, and the name everything in between.
         // Returns null (and the error text) when the output is an error message rather than rows.
-        public static List<GpuProcess> Parse(string text, out string error)
+        public static List<GpuProcess> Parse(string text, out string error, bool includesName = true)
         {
             error = null;
             List<GpuProcess> list = new List<GpuProcess>();
@@ -53,12 +62,12 @@ namespace GpuMonitor
                 if (line.StartsWith("No running", StringComparison.OrdinalIgnoreCase)) continue;   // some drivers print this instead of nothing
                 string[] f = line.Split(',');
                 int pid;
-                if (f.Length < 3 || !int.TryParse(f[0].Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out pid) || pid <= 0)
+                if ((includesName ? f.Length < 3 : f.Length != 2) || !int.TryParse(f[0].Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out pid) || pid <= 0)
                 {
                     error = line.Length > 300 ? line.Substring(0, 300) + "\u2026" : line;
                     return null;
                 }
-                string name = string.Join(",", f, 1, f.Length - 2).Trim();
+                string name = includesName ? string.Join(",", f, 1, f.Length - 2).Trim() : null;
                 double? mem = Memory(f[f.Length - 1]);
                 GpuProcess seen;
                 if (byPid.TryGetValue(pid, out seen))
