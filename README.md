@@ -138,6 +138,11 @@ Log lines look like `11-26-26 05:41 PM [WARN] NVIDIA source state -> error: …`
 | Build fails with a warning | Run `set FLUXGPU_ALLOW_WARNINGS=1` then `build.cmd`, and report the warning |
 | Anything else | Open the newest file in `%LOCALAPPDATA%\FluxGPU\logs` |
 
+## Windows verification
+
+- **P40 hardware run (11-26-26):** The [v0.2.0 release notes](https://github.com/wyredone/FluxGPU/releases/tag/v0.2.0) record a successful run on Kevin's Windows 11 PC with a Tesla P40 and AMD integrated graphics. Individual checklist results were not recorded in the release notes.
+- **Windows CI:** [GitHub Actions](https://github.com/wyredone/FluxGPU/actions/workflows/windows-ci.yml) runs `build.cmd` and `build.cmd test` on Windows Server 2022. These checks cover compilation and pure logic. Use the checklist below to verify the WPF window, hardware telemetry, alerts, and recovery.
+
 ## Windows test checklist (about 5 minutes)
 
 Run this on the P40 PC before accepting a version. Write down pass or fail for each step.
@@ -159,7 +164,7 @@ Run this on the P40 PC before accepting a version. Write down pass or fail for e
 
 ## Known limits
 
-- Tested on one PC only: Windows 11 Pro with a Tesla P40 and AMD Radeon integrated graphics. Version 0.2 was compile-checked and its logic tested on Linux, but has not yet been run on Windows. Use the checklist above.
+- The documented hardware run covers one Windows 11 PC with a Tesla P40 and AMD integrated graphics. See Windows verification above for the scope of that run.
 - Only the first NVIDIA GPU (index 0) and the first AMD adapter are shown.
 - AMD load and memory come from Windows performance counters, whose names the app expects in English.
 - The AMD "Drv power" value is shown as the driver reports it. Its meaning has not been verified, so it is not shown in compact view and never alerted on.
