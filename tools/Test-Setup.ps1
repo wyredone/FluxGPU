@@ -210,6 +210,9 @@ function Test-PathExists([string]$Path) {
     if ($Path -eq $exe) { return $script:M.ExeBuilt }
     if ($script:M.Fake.ContainsKey($Path)) { return $true }
     if ($script:M.Shortcuts.ContainsKey($Path)) { return $true }
+    # Only consult real files inside the test sandbox. Host tools are modeled by Fake.
+    $sandboxPrefix = $tmpRoot.TrimEnd([char[]]@('\', '/')) + [IO.Path]::DirectorySeparatorChar
+    if (-not $Path.StartsWith($sandboxPrefix, [StringComparison]::OrdinalIgnoreCase)) { return $false }
     return (Test-Path -LiteralPath $Path -PathType Leaf)
 }
 function Test-FolderExists([string]$Path) {
