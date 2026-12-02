@@ -22,3 +22,5 @@ jobs:
         run: call build.cmd
       - name: Run logic tests
         run: call build.cmd test
+      - name: Run setup wizard tests
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\Test-Setup.ps1
