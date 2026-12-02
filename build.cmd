@@ -26,13 +26,13 @@ brand\BrandGen.exe brand || goto :fail
 
 :app
 echo Building FluxGPU.exe ...
-"%FW%\csc.exe" /nologo %WARN% /target:winexe /platform:x64 /optimize+ /out:FluxGPU.exe /win32icon:brand\FluxGPU.ico /resource:brand\FluxGPU.ico,FluxGPU.ico /resource:brand\mark.png,mark.png %REFS% FluxGPU.cs || goto :fail
+"%FW%\csc.exe" /nologo %WARN% /target:winexe /platform:x64 /optimize+ /out:FluxGPU.exe /win32icon:brand\FluxGPU.ico /resource:brand\FluxGPU.ico,FluxGPU.ico /resource:brand\mark.png,mark.png %REFS% FluxGPU.cs ComputeApps.cs || goto :fail
 echo Done. Run FluxGPU.exe
 exit /b 0
 
 :test
 echo Building tests\FluxGPU.Tests.exe ...
-"%FW%\csc.exe" /nologo %WARN% /target:exe /platform:x64 /optimize+ /main:GpuMonitor.Tests.TestMain /out:tests\FluxGPU.Tests.exe %REFS% FluxGPU.cs tests\FluxGPU.Tests.cs || goto :fail
+"%FW%\csc.exe" /nologo %WARN% /target:exe /platform:x64 /optimize+ /main:GpuMonitor.Tests.TestMain /out:tests\FluxGPU.Tests.exe %REFS% FluxGPU.cs ComputeApps.cs tests\FluxGPU.Tests.cs || goto :fail
 tests\FluxGPU.Tests.exe
 if errorlevel 1 goto :testfail
 exit /b 0
