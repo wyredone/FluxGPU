@@ -9,7 +9,7 @@ A small floating GPU monitor for Windows 11 that shows an NVIDIA compute card an
 
 It was made for a Tesla P40, which runs in TCC mode and so normally does not appear in Task Manager.
 
-Version 0.2.0. See [CHANGELOG.md](CHANGELOG.md).
+Version 0.3.0-dev. See [CHANGELOG.md](CHANGELOG.md).
 
 ## What it shows
 
@@ -142,6 +142,12 @@ Log lines look like `11-26-26 05:41 PM [WARN] NVIDIA source state -> error: …`
 
 - **P40 hardware run (11-26-26):** The [v0.2.0 release notes](https://github.com/wyredone/FluxGPU/releases/tag/v0.2.0) record a successful run on Kevin's Windows 11 PC with a Tesla P40 and AMD integrated graphics. Individual checklist results were not recorded in the release notes.
 - **Windows CI:** [GitHub Actions](https://github.com/wyredone/FluxGPU/actions/workflows/windows-ci.yml) runs `build.cmd` and `build.cmd test` on Windows Server 2022. These checks cover compilation and pure logic. Use the checklist below to verify the WPF window, hardware telemetry, alerts, and recovery.
+
+## v0.3 integration checks
+
+Run `setup.cmd -DryRun`, then verify setup, repair from a moved folder with spaces, and uninstall while keeping settings. Check desktop and Start menu shortcuts and optional startup at sign-in. Confirm that `show_processes=0` and `show_processes=1` both pass settings validation.
+
+On the P40, compare the full-view process list with `nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv`. Check idle and busy states, unavailable memory, and that polling pauses when minimized or in compact mode. Confirm no NVIDIA child process remains after exiting.
 
 ## Windows test checklist (about 5 minutes)
 

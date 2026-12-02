@@ -2,6 +2,12 @@
 
 All notable changes to FluxGPU. Dates are in MM-DD-YY format.
 
+## 0.3.0-dev (unreleased)
+
+- Add setup, repair, and uninstall through `setup.cmd`.
+- Show the top three NVIDIA compute processes by reported GPU memory. Configure the list with `show_processes`.
+- Validate `show_processes` in the setup wizard. See the README for the combined hardware checklist.
+
 ## 0.2.0 (11-26-26): trustworthy and safe
 
 This version has been compile-checked (C# 5, .NET Framework 4.8 reference assemblies) and its logic tested on Linux. The [v0.2.0 release notes](https://github.com/wyredone/FluxGPU/releases/tag/v0.2.0) also record a successful run on Kevin's Windows 11 Tesla P40 PC on 11-26-26. See the Windows verification section in the README for the scope of the reported run and CI checks.
