@@ -4,7 +4,7 @@ All notable changes to FluxGPU. Dates are in MM-DD-YY format.
 
 ## 0.2.0 (11-26-26): trustworthy and safe
 
-This version has been compile-checked (C# 5, .NET Framework 4.8 reference assemblies) and its logic tested on Linux. It has **not yet been run on Windows**. See the Windows test checklist in the README.
+This version has been compile-checked (C# 5, .NET Framework 4.8 reference assemblies) and its logic tested on Linux. The [v0.2.0 release notes](https://github.com/wyredone/FluxGPU/releases/tag/v0.2.0) also record a successful run on Kevin's Windows 11 Tesla P40 PC on 11-26-26. See the Windows verification section in the README for the scope of the reported run and CI checks.
 
 ### Fixed
 - **The real NVIDIA error is shown** (P0-1). FluxGPU no longer replaces it with "nvidia-smi stopped, retrying". You see the error text, the exit code and when it will retry.
