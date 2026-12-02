@@ -48,7 +48,10 @@ namespace GpuMonitor
         {
             get
             {
-                string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+                // Setup reads LOCALAPPDATA from the process. Share its directory when it is set.
+                string local = Environment.GetEnvironmentVariable("LOCALAPPDATA");
+                if (string.IsNullOrWhiteSpace(local))
+                    local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
                 if (string.IsNullOrEmpty(local)) local = IOPath.GetTempPath();
                 return IOPath.Combine(local, Name);
             }
